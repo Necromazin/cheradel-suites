@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, bookings, InsertBooking, Booking } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +89,34 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+export async function createBooking(booking: InsertBooking): Promise<Booking | null> {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot create booking: database not available");
+    return null;
+  }
+
+  try {
+    await db.insert(bookings).values(booking);
+    const allBookings = await db.select().from(bookings).orderBy(bookings.id);
+    return allBookings.length > 0 ? allBookings[allBookings.length - 1] : null;
+  } catch (error) {
+    console.error("[Database] Failed to create booking:", error);
+    throw error;
+  }
+}
+
+export async function getAllBookings(): Promise<Booking[]> {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot get bookings: database not available");
+    return [];
+  }
+
+  try {
+    return await db.select().from(bookings).orderBy(bookings.createdAt);
+  } catch (error) {
+    console.error("[Database] Failed to get bookings:", error);
+    throw error;
+  }
+}

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Lora:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @custom-variant dark (&:is(.dark *));
 
@@ -53,18 +54,18 @@
   --chart-4: var(--color-blue-700);
   --chart-5: var(--color-blue-800);
   --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.015 65);
+  --background: oklch(0.97 0.001 60);
+  --foreground: oklch(0.15 0.01 65);
+  --card: oklch(0.95 0.001 60);
+  --card-foreground: oklch(0.15 0.01 65);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.235 0.015 65);
   --secondary: oklch(0.98 0.001 286.375);
   --secondary-foreground: oklch(0.4 0.015 65);
   --muted: oklch(0.967 0.001 286.375);
   --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.141 0.005 285.823);
+  --accent: oklch(0.65 0.22 35);
+  --accent-foreground: oklch(0.97 0.001 60);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(0.92 0.004 286.32);
@@ -119,6 +120,47 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: 'Lora', serif;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.3;
+  }
+  h4 {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+  p {
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .divider-line {
+    @apply h-px bg-foreground opacity-20;
+  }
+  .section-spacing {
+    @apply py-16 sm:py-24 lg:py-32;
+  }
+  .section-spacing-sm {
+    @apply py-8 sm:py-12 lg:py-16;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -133,7 +175,41 @@
   }
 }
 
-@layer components {
+@layer components {  .card-editorial {
+    @apply bg-card text-card-foreground border border-border p-8 transition-all duration-300 hover:shadow-lg;
+  }
+  .image-container {
+    @apply overflow-hidden bg-muted;
+  }
+  .image-container img {
+    @apply w-full h-full object-cover transition-transform duration-500 hover:scale-105;
+  }
+  .testimonial {
+    @apply relative pl-6 border-l-2 border-accent;
+  }
+  .form-input {
+    @apply w-full px-4 py-3 border border-border bg-background text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all;
+  }
+  .form-label {
+    @apply block text-sm font-semibold text-foreground mb-2 uppercase tracking-wide;
+    font-family: 'Inter', sans-serif;
+  }
+  .rooms-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8;
+  }
+  .map-container {
+    @apply w-full h-96 border border-border;
+  }
+  .section-header {
+    @apply mb-12 sm:mb-16 lg:mb-20;
+  }
+  .section-header h2 {
+    @apply mb-4;
+  }
+  .section-header p {
+    @apply text-lg text-muted-foreground max-w-2xl;
+  }
+
   /**
    * Custom container utility that centers content and adds responsive padding.
    *
